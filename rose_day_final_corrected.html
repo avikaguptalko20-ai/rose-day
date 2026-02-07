@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#fde2e4,#fff1f2,#fce7f3);
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.stage{text-align:center;color:#7a0f2e;z-index:2}
+h1{font-size:2.6rem;margin-bottom:10px}
+.sub{font-size:1.05rem;opacity:0.9}
+
+button{
+  margin-top:30px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#c9184a;
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.envelope{
+  width:280px;
+  height:190px;
+  background:#fff;
+  margin:auto;
+  position:relative;
+  border-radius:10px;
+  box-shadow:0 20px 35px rgba(0,0,0,.25);
+  cursor:pointer;
+}
+.envelope:before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:#f6b7c9;
+  clip-path:polygon(0 0,50% 55%,100% 0);
+}
+.letter{
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  width:250px;
+  height:0;
+  background:#fff;
+  overflow:hidden;
+  transition:1.2s ease;
+  padding:20px;
+  box-sizing:border-box;
+  border-radius:6px;
+}
+.envelope.open .letter{height:300px}
+
+.glow{
+  animation:glow 2s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 10px rgba(201,24,74,.4)}
+  50%{box-shadow:0 0 25px rgba(201,24,74,.8)}
+}
+
+.petal{
+  position:absolute;
+  top:-40px;
+  font-size:22px;
+  animation:fall linear infinite;
+  opacity:0.8;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+.hidden{display:none}
+#typed{white-space:pre-line}
+</style>
+</head>
+
+<body>
+
+<div id="stage1" class="stage">
+  <h1>Petals are falling for a reason 🌸</h1>
+  <div class="sub">Click to find out why</div>
+  <button onclick="toEnvelope()">Reveal</button>
+</div>
+
+<div id="stage2" class="stage hidden">
+  <h1>Rose Day Letter 💌</h1>
+  <div class="envelope" onclick="openLetter()">
+    <div class="letter glow">
+      <p id="typed"></p>
+    </div>
+  </div>
+  <div class="sub">(tap the envelope)</div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/09/audio_6b1c0a7e4a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message =
+"Roses for the one and only, my lady luck. 🌹\n\n"+
+"Thank you for always being there and supporting me in everything I do. "+
+"You never questioned my bad decisions and always stood by me through all of it.\n\n"+
+"What I am today, I am because of you.\n\n"+
+"Happy Rose Day 💐\n\n"+
+"From yours only\n"+
+"Avy";
+
+let index = 0;
+
+function typeText(){
+  if(index < message.length){
+    document.getElementById("typed").innerHTML += message.charAt(index);
+    index++;
+    setTimeout(typeText, 35);
+  }
+}
+
+function petal(){
+ let p=document.createElement("div");
+ p.className="petal";
+ p.innerHTML="🌸";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(Math.random()*3+4)+"s";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),7000);
+}
+setInterval(petal,350);
+
+function toEnvelope(){
+ document.getElementById("stage1").classList.add("hidden");
+ document.getElementById("stage2").classList.remove("hidden");
+}
+
+function openLetter(){
+ document.querySelector(".envelope").classList.add("open");
+ document.getElementById("music").play();
+ setTimeout(typeText,600);
+}
+</script>
+
+</body>
+</html>
